@@ -1,0 +1,23 @@
+# .NET build output
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Node/Vite
+**/node_modules/
+**/dist/
+**/dist-ssr/
+coverage/
+*.local
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

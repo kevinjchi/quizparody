@@ -1,0 +1,252 @@
+{
+  "categories": [
+    {
+      "id": "6ee2aace71ed4f8889e4915eb5e40c36",
+      "name": "Natur"
+    },
+    {
+      "id": "3482c9639aa147f998fe92bafc57e182",
+      "name": "Historie"
+    },
+    {
+      "id": "d257268eb79f46eab15267877b73886a",
+      "name": "Vitenskap"
+    },
+    {
+      "id": "d3542339995c4a0e995114ce9edc45ef",
+      "name": "Kultur"
+    },
+    {
+      "id": "7d566d0efb814ece9b11bbf68dbcc5a1",
+      "name": "Geografi"
+    }
+  ],
+  "players": [],
+  "clues": [
+    {
+      "id": "f066ba41d42e457495c11a03122ac0fc",
+      "categoryId": "6ee2aace71ed4f8889e4915eb5e40c36",
+      "value": 100,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 100 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "d5d455180ed547d3ab909586b248152b",
+      "categoryId": "6ee2aace71ed4f8889e4915eb5e40c36",
+      "value": 200,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 200 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "1ea1c114a7e0416db9614d9303df2911",
+      "categoryId": "6ee2aace71ed4f8889e4915eb5e40c36",
+      "value": 300,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 300 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "91bae785d9064667a35db60c4f820028",
+      "categoryId": "6ee2aace71ed4f8889e4915eb5e40c36",
+      "value": 400,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 400 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "0f9f88a22e234eb99f02b2ae330e9cc3",
+      "categoryId": "6ee2aace71ed4f8889e4915eb5e40c36",
+      "value": 500,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 500 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "f6dfe3f936a54406b664944217f1fdf8",
+      "categoryId": "3482c9639aa147f998fe92bafc57e182",
+      "value": 100,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 100 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "e458f708fc5040a4abe3bc126224abd1",
+      "categoryId": "3482c9639aa147f998fe92bafc57e182",
+      "value": 200,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 200 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "60e291674a7e4b5ea456abd6d23233fe",
+      "categoryId": "3482c9639aa147f998fe92bafc57e182",
+      "value": 300,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 300 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "6f34eb5d79e945db84c77eacbedc79a0",
+      "categoryId": "3482c9639aa147f998fe92bafc57e182",
+      "value": 400,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 400 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "d613a2534a824e4e93bb92eb11d0f6c1",
+      "categoryId": "3482c9639aa147f998fe92bafc57e182",
+      "value": 500,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 500 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "505eb1910da246d683c7af1adae573fa",
+      "categoryId": "d257268eb79f46eab15267877b73886a",
+      "value": 100,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 100 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "f12ded5bfd544a0c85fb46808f16fb1a",
+      "categoryId": "d257268eb79f46eab15267877b73886a",
+      "value": 200,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 200 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "d8f47724b4b14b7aacc21ced01b6ca09",
+      "categoryId": "d257268eb79f46eab15267877b73886a",
+      "value": 300,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 300 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "169e1f22b623405eae85bdd253664fc4",
+      "categoryId": "d257268eb79f46eab15267877b73886a",
+      "value": 400,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 400 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "df1baf4e05134a22b4476d554e275b1f",
+      "categoryId": "d257268eb79f46eab15267877b73886a",
+      "value": 500,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 500 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "56b21be66a3c46788ab59df7e3af0420",
+      "categoryId": "d3542339995c4a0e995114ce9edc45ef",
+      "value": 100,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 100 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "e188383eea8e408b81c46307f7852cb9",
+      "categoryId": "d3542339995c4a0e995114ce9edc45ef",
+      "value": 200,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 200 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "99e1157344ae4bf0af1f14d62b8cbf91",
+      "categoryId": "d3542339995c4a0e995114ce9edc45ef",
+      "value": 300,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 300 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "e0f7d5abd202491ba8bf2308a7ecf8a7",
+      "categoryId": "d3542339995c4a0e995114ce9edc45ef",
+      "value": 400,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 400 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "e3ae0f341191470fb0db255e5b5f609a",
+      "categoryId": "d3542339995c4a0e995114ce9edc45ef",
+      "value": 500,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 500 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "4911e97b18b84ac88f60079f00f10d7b",
+      "categoryId": "7d566d0efb814ece9b11bbf68dbcc5a1",
+      "value": 100,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 100 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "5ece80a74a8c4bbf8c7bfac0fe47238b",
+      "categoryId": "7d566d0efb814ece9b11bbf68dbcc5a1",
+      "value": 200,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 200 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "8679cf35513d4bc3a1b5beb49d94a5c6",
+      "categoryId": "7d566d0efb814ece9b11bbf68dbcc5a1",
+      "value": 300,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 300 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "ac40cb5b38224d838c333708977687b5",
+      "categoryId": "7d566d0efb814ece9b11bbf68dbcc5a1",
+      "value": 400,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 400 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    },
+    {
+      "id": "792bc7b34c2c4947ae6b90aecfd80c10",
+      "categoryId": "7d566d0efb814ece9b11bbf68dbcc5a1",
+      "value": 500,
+      "question": "Skriv inn sp\u00F8rsm\u00E5l for 500 poeng",
+      "answer": "",
+      "image": "",
+      "used": false
+    }
+  ]
+}
