@@ -398,7 +398,7 @@ function App() {
 
       <div className="game-layout">
         <aside className="score-panel" aria-label="Spillernes poeng">
-          <div className="section-label">01 / POENGTAVLE</div>
+          <div className="section-label">POENGTAVLE</div>
           <h2>Poeng</h2>
           <section className="scoreboard">
             {game.players.length === 0
@@ -418,7 +418,7 @@ function App() {
         </aside>
 
         <div className="board-content">
-          <div className="board-heading"><span className="section-label">02 / SPILLEBRETTET</span><span>VELG EN LUKE ↓</span></div>
+          <div className="board-heading"><span className="section-label">SPILLEBRETTET</span><span>VELG EN LUKE ↓</span></div>
           <section className="board-wrap" aria-label="Spillebrett">
             <div className="board" style={{ '--columns': game.categories.length } as CSSProperties}>
               {game.categories.map((category) => <div className={`category ${christmasMotif(category.id)}`} key={category.id}>{category.name}</div>)}

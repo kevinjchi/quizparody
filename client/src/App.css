@@ -60,6 +60,8 @@ h2 { margin: 10px 0 8px; font-family: Georgia, "Times New Roman", serif; font-si
 .intro-copy p { margin: 0; color: #5b5650; font-size: 14px; line-height: 1.5; }
 .intro-index { position: relative; z-index: 1; display: grid; gap: 5px; padding-right: 190px; color: #777067; font-size: 9px; font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
 .intro-index strong { color: var(--ink); margin-top: 5px; font-size: 13px; letter-spacing: .05em; }
+.theme-christmas .intro-copy { max-width: calc(100% - 340px); }
+.theme-christmas .intro-index { padding-right: 350px; }
 .christmas-decor { position: absolute; inset: 0; pointer-events: none; }
 .light-string {
   position: absolute; top: 5px; left: 0; right: 0; height: 26px; display: flex; justify-content: space-around;
@@ -271,6 +273,7 @@ h2 { margin: 10px 0 8px; font-family: Georgia, "Times New Roman", serif; font-si
   .game-layout { grid-template-columns: 1fr; gap: 24px; }
   .score-panel { position: static; }
   .scoreboard { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .theme-christmas .intro-index { display: none; }
 }
 @media (max-width: 640px) {
   .app { width: min(100% - 28px, 1380px); padding-top: 18px; }
@@ -283,6 +286,7 @@ h2 { margin: 10px 0 8px; font-family: Georgia, "Times New Roman", serif; font-si
   .top-actions .button { padding: 7px 8px; font-size: 11px; }
   .intro { min-height: 200px; padding: 54px 0 26px; align-items: center; }
   .intro-copy { max-width: 80%; }
+  .theme-christmas .intro-copy { max-width: calc(100% - 130px); }
   .intro-kicker { font-size: 9px; }
   .intro h2 { font-size: clamp(34px, 9vw, 48px); }
   .intro-copy p { font-size: 12px; }
