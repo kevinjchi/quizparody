@@ -30,7 +30,20 @@ type Clue = {
 type GameState = { categories: Category[]; players: Player[]; clues: Clue[] }
 
 const values = [100, 200, 300, 400, 500]
-const christmasThemeKey = 'jeopardy-christmas-theme'
+type ThemeId = 'none' | 'christmas' | 'chinese-new-year' | 'easter'
+const themeKey = 'jeopardy-theme'
+const legacyChristmasThemeKey = 'jeopardy-christmas-theme'
+
+function readTheme(): ThemeId {
+  try {
+    const saved = localStorage.getItem(themeKey)
+    if (saved === 'none' || saved === 'christmas' || saved === 'chinese-new-year' || saved === 'easter') return saved
+    if (localStorage.getItem(legacyChristmasThemeKey) === 'off') return 'none'
+  } catch (reason) {
+    console.warn('Kunne ikke lese temavalget fra nettleseren.', reason)
+  }
+  return 'christmas'
+}
 
 async function requestGame(): Promise<GameState> {
   let response: Response
@@ -65,20 +78,13 @@ function App() {
   const [clueTextSize, setClueTextSize] = useState<ClueTextSize>('small')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
-  const [christmasTheme, setChristmasTheme] = useState(() => {
-    try {
-      return localStorage.getItem(christmasThemeKey) !== 'off'
-    } catch (reason) {
-      console.warn('Kunne ikke lese temavalget fra nettleseren.', reason)
-      return true
-    }
-  })
+  const [theme, setTheme] = useState<ThemeId>(readTheme)
 
-  const toggleChristmasTheme = () => {
-    const next = !christmasTheme
-    setChristmasTheme(next)
+  const changeTheme = (next: ThemeId) => {
+    setTheme(next)
     try {
-      localStorage.setItem(christmasThemeKey, next ? 'on' : 'off')
+      localStorage.setItem(themeKey, next)
+      localStorage.setItem(legacyChristmasThemeKey, next === 'christmas' ? 'on' : 'off')
     } catch (reason) {
       console.warn('Kunne ikke lagre temavalget i nettleseren.', reason)
     }
@@ -312,6 +318,20 @@ function App() {
     if (saved) dismissClue()
   }
 
+  const resetGame = async () => {
+    if (!window.confirm('Tilbakestille hele spillet? Alle poeng, brukte luker og dobbelpoeng blir nullstilt.')) return
+
+    await persist({
+      ...game,
+      players: game.players.map((player) => ({
+        ...player,
+        score: 0,
+        doublePointsUsed: false,
+      })),
+      clues: game.clues.map((clue) => ({ ...clue, used: false })),
+    })
+  }
+
   const readImage = (setImageValue: (value: string) => void, setErrorValue: (value: string) => void, file?: File) => {
     if (!file) return
     if (!file.type.startsWith('image/')) {
@@ -332,12 +352,23 @@ function App() {
   }
 
   return (
-    <main className={`app${christmasTheme ? ' christmas-theme' : ''}`}>
+    <main className={`app theme-${theme}`}>
       <header className="topbar">
         <Brand />
         <div className="top-actions">
-          <button className="button theme-toggle" aria-pressed={christmasTheme} onClick={toggleChristmasTheme}>
-            <span aria-hidden="true">{christmasTheme ? '✳' : '○'}</span> Juletema <span className="theme-state">{christmasTheme ? 'på' : 'av'}</span>
+          <label className="theme-picker">
+            <span aria-hidden="true">
+              {theme === 'christmas' ? '✳' : theme === 'chinese-new-year' ? '灯' : theme === 'easter' ? '卵' : '○'}
+            </span>
+            <select aria-label="Velg tema" value={theme} onChange={(event) => changeTheme(event.target.value as ThemeId)}>
+              <option value="none">Ingen tema</option>
+              <option value="christmas">Jul</option>
+              <option value="chinese-new-year">Kinesisk nyttår</option>
+              <option value="easter">Påske</option>
+            </select>
+          </label>
+          <button className="button danger" disabled={saving} onClick={() => void resetGame()}>
+            ↻ Tilbakestill spill
           </button>
           <button className="button" onClick={() => setShowSettings(true)}>＋ Spillere</button>
           <button className="button primary" onClick={() => setShowSettings(true)}>⚙ Oppsett</button>
@@ -348,7 +379,9 @@ function App() {
       {saving && <div className="save-status">Lagrer endringer…</div>}
 
       <section className="intro" aria-label="Velkommen til quizkveld">
-        {christmasTheme && <ChristmasDecor />}
+        {theme === 'christmas' && <ChristmasDecor />}
+        {theme === 'chinese-new-year' && <ChineseNewYearDecor />}
+        {theme === 'easter' && <EasterDecor />}
         <div className="intro-copy">
           <span className="intro-kicker">finn frem konkurranseinstinktet</span>
           <h2>Quiz</h2>
@@ -690,6 +723,40 @@ function ChristmasDecor() {
         <g fill="#f3e5c4"><circle cx="65" cy="60" r="3" /><circle cx="91" cy="93" r="3" /><circle cx="54" cy="108" r="3" /><circle cx="103" cy="132" r="3" /></g>
         <g fill="#c55a37"><circle cx="82" cy="72" r="4" /><circle cx="49" cy="131" r="4" /><circle cx="79" cy="122" r="4" /></g>
         <path d="M66 148h18v19H66z" fill="#94684c" /><path d="M49 168h52" stroke="#bcae97" strokeWidth="2" />
+      </svg>
+    </div>
+  )
+}
+
+function ChineseNewYearDecor() {
+  return (
+    <div className="chinese-new-year-decor" aria-hidden="true">
+      <div className="lantern-string">
+        {Array.from({ length: 6 }, (_, index) => <span key={index}>福</span>)}
+      </div>
+      <svg className="gold-ingot" viewBox="0 0 150 100">
+        <path d="M75 8c-23 0-43 13-55 34l55 39 55-39C118 21 98 8 75 8Z" fill="#d6a532" />
+        <path d="M75 8v73M20 42h110" fill="none" stroke="#f1cf70" strokeWidth="4" />
+        <path d="M75 28c10 0 18 7 18 16H57c0-9 8-16 18-16Z" fill="#b91f29" />
+      </svg>
+    </div>
+  )
+}
+
+function EasterDecor() {
+  return (
+    <div className="easter-decor" aria-hidden="true">
+      <div className="egg-string">
+        {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
+      </div>
+      <svg className="easter-eggs" viewBox="0 0 170 145">
+        <ellipse cx="50" cy="91" rx="24" ry="34" fill="#e9aeb3" transform="rotate(-12 50 91)" />
+        <ellipse cx="50" cy="91" rx="12" ry="18" fill="none" stroke="#fff4c9" strokeWidth="7" transform="rotate(-12 50 91)" />
+        <ellipse cx="88" cy="82" rx="27" ry="38" fill="#80a68b" transform="rotate(7 88 82)" />
+        <path d="m70 69 36 26M67 91l39-23" fill="none" stroke="#f5e3a4" strokeWidth="7" />
+        <ellipse cx="128" cy="98" rx="22" ry="31" fill="#78a8c4" transform="rotate(14 128 98)" />
+        <circle cx="128" cy="98" r="10" fill="#fff4c9" />
+        <path d="M30 124c34-10 75-9 118 2" fill="none" stroke="#8ba47a" strokeWidth="8" strokeLinecap="round" />
       </svg>
     </div>
   )
