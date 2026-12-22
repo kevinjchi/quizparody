@@ -34,6 +34,12 @@ type ThemeId = 'none' | 'christmas' | 'chinese-new-year' | 'easter'
 const themeKey = 'jeopardy-theme'
 const legacyChristmasThemeKey = 'jeopardy-christmas-theme'
 
+function christmasMotif(id: string): string {
+  let hash = 0
+  for (const char of id) hash = Math.imul(hash, 31) + char.charCodeAt(0) | 0
+  return `christmas-motif-${(hash >>> 0) % 4}`
+}
+
 function readTheme(): ThemeId {
   try {
     const saved = localStorage.getItem(themeKey)
@@ -363,7 +369,7 @@ function App() {
             <select aria-label="Velg tema" value={theme} onChange={(event) => changeTheme(event.target.value as ThemeId)}>
               <option value="none">Ingen tema</option>
               <option value="christmas">Jul</option>
-              <option value="chinese-new-year">Kinesisk nyttår</option>
+              <option value="chinese-new-year" hidden disabled>Kinesisk nyttår</option>
               <option value="easter">Påske</option>
             </select>
           </label>
@@ -398,7 +404,7 @@ function App() {
             {game.players.length === 0
               ? <div className="empty-players">Ingen spillere ennå — legg til spillere for å begynne.</div>
               : game.players.map((player) => (
-                <article className="player-card" key={player.id}>
+                <article className={`player-card ${christmasMotif(player.id)}`} key={player.id}>
                   <AvatarPortrait avatar={player.avatar} className="player-avatar" />
                   <div className="player-info">
                     <div className="player-name">{player.name}</div>
@@ -415,13 +421,13 @@ function App() {
           <div className="board-heading"><span className="section-label">02 / SPILLEBRETTET</span><span>VELG EN LUKE ↓</span></div>
           <section className="board-wrap" aria-label="Spillebrett">
             <div className="board" style={{ '--columns': game.categories.length } as CSSProperties}>
-              {game.categories.map((category) => <div className="category" key={category.id}>{category.name}</div>)}
+              {game.categories.map((category) => <div className={`category ${christmasMotif(category.id)}`} key={category.id}>{category.name}</div>)}
               {values.flatMap((value) => game.categories.map((category) => {
                 const clue = game.clues.find((item) => item.categoryId === category.id && item.value === value)
                 const pointsValue = clue ? clue.points ?? clue.value : value
                 return (
                   <button
-                    className={`clue${clue?.used ? ' is-used' : ''}`}
+                    className={`clue ${christmasMotif(clue?.id ?? `${category.id}-${value}`)}${clue?.used ? ' is-used' : ''}`}
                     key={`${category.id}-${value}`}
                     disabled={!clue}
                     aria-label={`${category.name}, ${pointsValue} poeng${clue?.used ? '. Besvart. Klikk for å se eller tilbakestille.' : ''}`}
@@ -704,6 +710,26 @@ function ChristmasDecor() {
       <div className="light-string">
         {Array.from({ length: 16 }, (_, index) => <span key={index} />)}
       </div>
+      <div className="snowflakes">
+        {Array.from({ length: 12 }, (_, index) => <span key={index}>✦</span>)}
+      </div>
+      <svg className="christmas-santa" viewBox="0 0 150 170">
+        <ellipse cx="75" cy="145" rx="53" ry="20" fill="#e9e4d8" />
+        <path d="M35 132c5-31 18-48 40-48s35 17 40 48Z" fill="#b94a28" />
+        <path d="M47 120c17 8 39 8 56 0v15H47Z" fill="#f4efe3" />
+        <circle cx="75" cy="67" r="38" fill="#f0c7a6" />
+        <path d="M39 62c4-31 21-48 40-48 18 0 34 15 38 43-12-9-26-13-40-13-14 0-27 6-38 18Z" fill="#a43624" />
+        <path d="M48 64c13-10 43-16 60 2l-4 12c-17-11-36-9-54 3Z" fill="#f7f2e8" />
+        <circle cx="74" cy="78" r="12" fill="#f7f2e8" />
+        <path d="M48 82c2 22 12 35 27 35 16 0 27-13 29-35-8 11-17 15-29 15-11 0-20-4-27-15Z" fill="#f7f2e8" />
+        <circle cx="62" cy="70" r="3" fill="#49352d" /><circle cx="88" cy="70" r="3" fill="#49352d" />
+        <circle cx="75" cy="82" r="6" fill="#df9b83" />
+        <path d="M57 82c7 5 29 5 36 0" fill="none" stroke="#a99b88" strokeWidth="2" />
+        <circle cx="125" cy="18" r="11" fill="#f7f2e8" />
+        <path d="M38 133c14 8 60 8 74 0l7 25H31Z" fill="#9f3023" />
+        <path d="M31 133h88v12H31z" fill="#f7f2e8" />
+        <rect x="69" y="133" width="12" height="12" rx="2" fill="#2f302a" />
+      </svg>
       <svg className="wreath" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="37" fill="none" stroke="#355c45" strokeWidth="13" strokeDasharray="5 3" />
         <circle cx="60" cy="60" r="30" fill="none" stroke="#577a57" strokeWidth="5" strokeDasharray="2 7" />
@@ -734,10 +760,24 @@ function ChineseNewYearDecor() {
       <div className="lantern-string">
         {Array.from({ length: 6 }, (_, index) => <span key={index}>福</span>)}
       </div>
-      <svg className="gold-ingot" viewBox="0 0 150 100">
-        <path d="M75 8c-23 0-43 13-55 34l55 39 55-39C118 21 98 8 75 8Z" fill="#d6a532" />
-        <path d="M75 8v73M20 42h110" fill="none" stroke="#f1cf70" strokeWidth="4" />
-        <path d="M75 28c10 0 18 7 18 16H57c0-9 8-16 18-16Z" fill="#b91f29" />
+      <svg className="chinese-dragon" viewBox="0 0 210 150">
+        <path d="M48 128c-29-7-31-34-10-46 18-10 41 2 44 24 3 18-10 31-24 34" fill="none" stroke="#d8ad39" strokeWidth="24" strokeLinecap="round" />
+        <path d="M46 128c-18-5-23-20-12-29 13-11 35 1 34 18" fill="none" stroke="#e6c96c" strokeWidth="8" strokeLinecap="round" />
+        <g fill="#c82c32" stroke="#7f171c" strokeWidth="2">
+          <circle cx="55" cy="85" r="13" /><circle cx="72" cy="74" r="13" />
+          <circle cx="89" cy="66" r="14" /><circle cx="108" cy="64" r="14" />
+          <circle cx="126" cy="69" r="13" /><circle cx="141" cy="79" r="12" />
+        </g>
+        <path d="M134 76c13-10 27-13 38-8 11 6 11 20-1 27-12 7-27 3-38-7Z" fill="#c82c32" stroke="#7f171c" strokeWidth="3" />
+        <path d="m168 69 8-12 7 15 13-10-3 17" fill="#d8ad39" stroke="#7f171c" strokeWidth="2" />
+        <circle cx="158" cy="79" r="3" fill="#f4d675" />
+        <path d="m172 91 13 12-17-4" fill="#f4d675" stroke="#7f171c" strokeWidth="2" />
+        <path d="M105 55c-7-13-18-17-27-11 12-1 16 8 17 19M121 58c1-13 9-20 20-17-9 5-10 14-8 21M142 67c7-10 17-12 24-5-10 0-16 7-16 16" fill="#d8ad39" stroke="#7f171c" strokeWidth="2" />
+        <g fill="#d8ad39">
+          <path d="m61 69-14-10 1 20Z" /><path d="m79 58-12-14 18 7Z" />
+          <path d="m98 51-7-17 15 12Z" /><path d="m117 53-2-17 12 15Z" />
+        </g>
+        <path d="M44 137c-12 5-19 1-23-7" fill="none" stroke="#d8ad39" strokeWidth="5" strokeLinecap="round" />
       </svg>
     </div>
   )
